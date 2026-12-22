@@ -3,7 +3,7 @@
 from pathlib import Path
 from unittest.mock import Mock
 
-import orjson
+import meteorjson
 import pytest
 from feedback_bot.telegram.builder.modules import restart as restart_module
 from tests.feedback_bot.telegram.factories import build_message, build_update
@@ -50,7 +50,7 @@ async def test_restart_writes_restart_file_and_executes(
 
     restart_file = settings.BASE_DIR / 'restart.json'
     assert restart_file.exists()
-    data = orjson.loads(restart_file.read_bytes())
+    data = meteorjson.loads(restart_file.read_bytes())
     assert data == {'chat': response.chat_id, 'message': response.message_id}
 
     execlp_mock.assert_called_once_with(

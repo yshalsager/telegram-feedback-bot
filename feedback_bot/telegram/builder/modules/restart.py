@@ -2,7 +2,7 @@
 
 from os import execlp
 
-import orjson
+import meteorjson
 from django.conf import settings
 from telegram import Update
 from telegram.ext import CommandHandler, ContextTypes
@@ -17,7 +17,7 @@ async def restart(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         reply_to_message_id=update.message.message_id,
     )
     chat_info = {'chat': restart_message.chat_id, 'message': restart_message.message_id}
-    (settings.BASE_DIR / 'restart.json').write_bytes(orjson.dumps(chat_info))
+    (settings.BASE_DIR / 'restart.json').write_bytes(meteorjson.dumps(chat_info))
     execlp('uv', 'uv', 'run', 'granian', '--interface', 'asgi', 'config.asgi:application')  # noqa: S606, S607
 
 

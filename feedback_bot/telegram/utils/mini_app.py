@@ -4,7 +4,7 @@ import logging
 from datetime import UTC, datetime, timedelta
 from urllib.parse import unquote
 
-import orjson
+import meteorjson
 
 logger = logging.getLogger(__name__)
 
@@ -68,9 +68,9 @@ def validate_mini_app_init_data(parsed_data: dict[str, str], bot_token: str) -> 
     if received_hash.isascii() and hmac.compare_digest(calculated_hash, received_hash):
         user_data_str = parsed_data.get('user', '{}')
         try:
-            user_data = orjson.loads(user_data_str)
+            user_data = meteorjson.loads(user_data_str)
             return True, user_data
-        except orjson.JSONDecodeError:
+        except meteorjson.JSONDecodeError:
             logger.error('Error decoding user JSON.')
             return False, {}
 

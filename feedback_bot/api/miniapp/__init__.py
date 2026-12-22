@@ -3,7 +3,7 @@ from importlib import import_module
 from pathlib import Path
 from typing import Any, cast
 
-import orjson
+import meteorjson
 from django.conf import settings
 from django.http import HttpRequest
 from ninja import Router
@@ -35,8 +35,8 @@ class TelegramMiniAppAuth(HttpBearer):
 
         if settings.DEBUG and settings.MINIAPP_DEV_AUTH:
             try:
-                user_data = orjson.loads(parsed_data.get('user', '{}'))
-            except orjson.JSONDecodeError:
+                user_data = meteorjson.loads(parsed_data.get('user', '{}'))
+            except meteorjson.JSONDecodeError:
                 raise AuthenticationError(message='Invalid Telegram Mini App data') from None
 
             if isinstance(user_data, dict) and user_data.get('id') == 1:

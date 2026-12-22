@@ -11,7 +11,10 @@ dependencies = [
     "django-asgi-lifespan>=0.5.0",
     "django-ninja>=1.4.5",
     "granian[reload,uvloop]>=2.5.5",
-    "orjson>=3.11.4,<4",
+    # shortcut: temporary, Trail of Bits' fork of orjson 3.13.0, whose memory-safety and key-collision
+    # bugs upstream left unfixed (GHSA-x24x-6cph-g679, -gxwc-9pfr-x84p, -8w9h-qcf8-jg86); maintained only
+    # until 2027-05-31, so move back to orjson once a fixed release is out, or to the stdlib json by then
+    "meteorjson>=3.13.0",
     "psycopg[binary]>=3.2.11,<4",
     "python-telegram-bot>=22.5",
     "regex>=2025.10.23",

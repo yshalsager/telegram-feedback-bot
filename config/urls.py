@@ -1,6 +1,6 @@
 from typing import Any, cast
 
-import orjson
+import meteorjson
 from django.conf import settings
 from django.core.exceptions import ObjectDoesNotExist
 from django.db import IntegrityError
@@ -15,7 +15,7 @@ class ORJSONRenderer(BaseRenderer):
     media_type = 'application/json'
 
     def render(self, request: HttpRequest, data: Any, *, response_status: int) -> bytes:
-        return cast(bytes, orjson.dumps(data))
+        return cast(bytes, meteorjson.dumps(data))
 
 
 api = NinjaAPI(renderer=ORJSONRenderer())

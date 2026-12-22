@@ -1,6 +1,6 @@
 import logging
 
-import orjson
+import meteorjson
 from django.conf import settings
 from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest
 from django.views.decorators.csrf import csrf_exempt
@@ -54,10 +54,10 @@ async def telegram_webhook(request: HttpRequest) -> HttpResponse:
     """Handle incoming Telegram updates by putting them into the `update_queue`"""
     try:
         ptb_application: Application = request.state['ptb_application']
-        update = Update.de_json(data=orjson.loads(request.body), bot=ptb_application.bot)
+        update = Update.de_json(data=meteorjson.loads(request.body), bot=ptb_application.bot)
         await ptb_application.update_queue.put(update)
         return HttpResponse('OK')
-    except orjson.JSONDecodeError:
+    except meteorjson.JSONDecodeError:
         logger.error('Failed to decode JSON from Telegram.')
         return HttpResponseBadRequest('Invalid JSON')
 
@@ -73,8 +73,8 @@ async def feedback_bot_webhook_handler(request: HttpRequest, bot_uuid: str) -> H
     ptb_application = build_feedback_bot_application(bot_config)
 
     try:
-        update = Update.de_json(data=orjson.loads(request.body), bot=ptb_application.bot)
-    except orjson.JSONDecodeError as e:
+        update = Update.de_json(data=meteorjson.loads(request.body), bot=ptb_application.bot)
+    except meteorjson.JSONDecodeError as e:
         logger.error(f'Failed to decode JSON from Telegram webhook: {e}')
         return HttpResponseBadRequest('Invalid JSON')
     except (ValueError, TypeError) as e:
