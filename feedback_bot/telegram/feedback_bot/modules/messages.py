@@ -434,8 +434,8 @@ async def forward_feedback(update: Update, context: ContextTypes.DEFAULT_TYPE) -
         await set_feedback_chat_last_warning(feedback_chat, None)
     await bump_incoming_messages(bot_config)
 
-    text = bot_config.feedback_received_message or _('Thanks for your feedback!')
-    await message.reply_text(text, reply_to_message_id=message.message_id)
+    if text := (bot_config.feedback_received_message or '').strip():
+        await message.reply_text(text, reply_to_message_id=message.message_id)
 
 
 async def edit_forwarded_feedback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
