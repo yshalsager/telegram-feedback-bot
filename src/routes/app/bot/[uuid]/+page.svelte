@@ -51,7 +51,7 @@ const isTransferTargetValid = $derived(
 const isTransferTargetSameOwner = $derived(
     Boolean(bot && isTransferTargetValid && parsedTransferOwnerTelegramId === bot.owner_telegram_id)
 )
-const isFormValid = $derived(startMessage.trim() !== '' && feedbackReceivedMessage.trim() !== '')
+const isFormValid = $derived(startMessage.trim() !== '')
 const hasChanges = $derived(
     Boolean(
         bot &&
