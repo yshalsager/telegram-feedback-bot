@@ -58,8 +58,8 @@ importers:
         specifier: ^14.6.1
         version: 14.6.15(@testing-library/dom@10.4.2)
       '@tma.js/sdk-svelte':
-        specifier: ^1.0.19
-        version: 1.0.23(svelte@5.61.1(@typescript-eslint/types@8.76.0))(typescript@6.0.3)
+        specifier: ^4.0.0
+        version: 4.0.0(@tma.js/sdk@4.0.0(typescript@6.0.3))(svelte@5.61.1(@typescript-eslint/types@8.76.0))
       '@vitest/browser':
         specifier: ^5.0.0
         version: 5.1.2(vite@8.4.4(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
@@ -633,28 +633,21 @@ packages:
     peerDependencies:
       '@testing-library/dom': '>=7.21.4'
 
-  '@tma.js/bridge@2.3.3':
-    resolution: {integrity: sha512-R2o/bJY/mc8Kg4F3sF515DawCEUOVpHaOnW/zGq95Tell/ptb/7XPzCa7Ko5iq8KrlmHjpiK/0xnnF423lJ4Vw==}
+  '@tma.js/bridge@4.0.0':
+    resolution: {integrity: sha512-JfuO2SzT5X1zOdaW51SqHGW3gs2GFOaCPne2yEQ2rWK6RfE/omvTyUEwhgWeHXKOy/ynH32D39E2y4t8JRDeCQ==}
 
-  '@tma.js/sdk-svelte@1.0.23':
-    resolution: {integrity: sha512-EzKajJrBwR9bCm6pYA27vd183k4rWBuPwO1/5PBqf00XTQE2Cur2w5lO5ofrEAFb2yOXRw9/DPiRaxwOHHUVGg==}
+  '@tma.js/init-data@4.0.0':
+    resolution: {integrity: sha512-nsRiS9ZWylucyMIKQ/oWlii/9AiiRHRCR8vzTcKXx9mOon72tB/nDg94dwN+OyJeMWPO5pM9GDrmNPcPIt2zqw==}
+    engines: {node: '>=20'}
+
+  '@tma.js/sdk-svelte@4.0.0':
+    resolution: {integrity: sha512-1VveiS0r8Rv7f2EWdEPfv7sOnAqx5A6gYf6Pp49mkAmCwLXQXbevKnUZJXiCm5NRQ0sf0Fi35xxq6r6g+LP0uQ==}
     peerDependencies:
-      svelte: ^5.2.3
+      '@tma.js/sdk': ^4.0.0
+      svelte: ^3.0.0 || ^4.0.0 || ^5.0.0
 
-  '@tma.js/sdk@3.3.0':
-    resolution: {integrity: sha512-Hs9cx2lgUPlHL/RO7uKBF00SrOnFV9BLpJ1/r/fW2b/ITqeo4dh4iTmJ/U6h0cSFk5682ZGUSoPVdGJVENsIuA==}
-
-  '@tma.js/signals@1.0.1':
-    resolution: {integrity: sha512-i2HUuwGqL4BmM5KAklAUhMhlEgUOF+F4nMHHS/zxrmD0upHE/0CiXCEdQxVeeOGN6e2RrKlonA40sDtR6OUDCw==}
-
-  '@tma.js/toolkit@1.0.4':
-    resolution: {integrity: sha512-6CDlkgc+43WD2jy6jog3B50yt9t+/wRwrN25zOa4iSw4IzfqoFjaQcJzTupBYaRxz19C3Rrir7p0/qStS/Z8vw==}
-
-  '@tma.js/transformers@1.2.0':
-    resolution: {integrity: sha512-6bpzbcsSIwfTHa4Xpr1O9yAOL7YBx6ttk9A0lpKibLdkt3Qz60dHtfdf9lkGNndHzPbypggTlTdJQ2Rq+FwiiA==}
-
-  '@tma.js/types@1.0.2':
-    resolution: {integrity: sha512-qs4mi+U1xZmMQBdMhWAo1X4YqUJ/ae0y28s+GNCpQq58bsJo0h8rvyVOB1RwPvXogIY9+yribbZe6z3AIJmsAQ==}
+  '@tma.js/sdk@4.0.0':
+    resolution: {integrity: sha512-IqLbq9N9gEZv+J7oXuVh1dCuNF2VYxefk/szwzA9iekJZX3kyP/iIxzo+tkq4T6PzOgDpUCMgQ3qh1zTaUh/tA==}
 
   '@types/aria-query@5.0.4':
     resolution: {integrity: sha512-rfT93uj5s0PRL7EzccGMs3brplhcrghnDoV26NqKhCAS1hVo+WdNsPvE/yb6ilfr5hi2MEk6d5EWJTKdxg8jVw==}
@@ -822,9 +815,6 @@ packages:
   bcp-47@3.0.1:
     resolution: {integrity: sha512-yQfnwU37ZGoP8z+g4rKCp9JtsrFWlWxI3xJXo/M47HX5YBibBzFjlYUUho7gtaOdZ+mtEqEpbJbw68nI6WoKqA==}
 
-  better-promises@1.0.0:
-    resolution: {integrity: sha512-gPgL2nRgeSbMIe3QpsYdKR3K0S9OZuphVuos60Eqsw8d/6GivOkyJ5D/zmnolJ6hzh7upnnflBUWUlQh4qpU2A==}
-
   bits-ui@2.24.1:
     resolution: {integrity: sha512-K6ELwdhmiI3Xyk+hsOl1TjCLjxXYAyLihb2awDSk/proa88SPBJeXgfSiXrRwySbKnMEZVTWhihUVT0rjokC6A==}
     engines: {node: '>=20'}
@@ -917,11 +907,8 @@ packages:
     resolution: {integrity: sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==}
     engines: {node: '>=20.19.0'}
 
-  error-kid@1.1.0:
-    resolution: {integrity: sha512-PwVk1XJt8bOAkptsG/ezLwh64m3TrWjCW8X95wnDjPjHRkkn3/I13m76zuFrGVr/zLsCZao+08OsOcJbUNEPZg==}
-
-  error-kid@2.1.1:
-    resolution: {integrity: sha512-Rnd//OEuHeyLvBZ1QQgQE2iYlfaHnR2y8P/2rsgRdAeS7cb5/3tsgLX06Am7zfavuvc11M8vsRVVWY2OHFSDxA==}
+  error-kid@3.1.0:
+    resolution: {integrity: sha512-MCUnDB4xQr9lhZBsLDAoGdLJbpfw+DCFX/0MBI4e9frnP7UQMHIoSHjBI8LTC25VPToVescMqMt7Ir57+xBI7A==}
 
   eruda@3.4.3:
     resolution: {integrity: sha512-J2TsF4dXSspOXev5bJ6mljv0dRrxj21wklrDzbvPmYaEmVoC+2psylyRi70nUPFh1mTQfIBsSusUtAMZtUN+/w==}
@@ -1054,9 +1041,6 @@ packages:
 
   flatted@3.4.4:
     resolution: {integrity: sha512-5+ybhBZANEJxaH3X5evAFatUxLfEHSr7n6kYJ+1Qd0mUqr4eu9gIf6GDbWHf8RJijHrjjO8G+la14SlL2SeS1Q==}
-
-  fp-ts@2.16.11:
-    resolution: {integrity: sha512-LaI+KaX2NFkfn1ZGHoKCmcfv7yrZsC3b8NtWsTVQeHkq4F27vI5igUuO53sxqDEa2gNQMHFPmpojDw/1zmUK7w==}
 
   fsevents@2.3.3:
     resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
@@ -1283,9 +1267,6 @@ packages:
   minimatch@11.0.10:
     resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
     engines: {node: 20 || >=22}
-
-  mitt@3.0.1:
-    resolution: {integrity: sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw==}
 
   mri@1.2.0:
     resolution: {integrity: sha512-tzzskb3bG8LvYGFF/mDTpq3jpI6Q9wc3LEmBaghu+DdCssd1FakN7Bc0hVNmEyGq1bq3RgfkCb3cmQLpNPOroA==}
@@ -2260,58 +2241,33 @@ snapshots:
     dependencies:
       '@testing-library/dom': 10.4.2
 
-  '@tma.js/bridge@2.3.3(typescript@6.0.3)':
+  '@tma.js/bridge@4.0.0(typescript@6.0.3)':
     dependencies:
-      '@tma.js/signals': 1.0.1
-      '@tma.js/toolkit': 1.0.4
-      '@tma.js/transformers': 1.2.0(typescript@6.0.3)
-      '@tma.js/types': 1.0.2
-      better-promises: 1.0.0
-      error-kid: 2.1.1
-      fp-ts: 2.16.11
-      mitt: 3.0.1
+      error-kid: 3.1.0
       valibot: 1.5.0(typescript@6.0.3)
     transitivePeerDependencies:
       - typescript
 
-  '@tma.js/sdk-svelte@1.0.23(svelte@5.61.1(@typescript-eslint/types@8.76.0))(typescript@6.0.3)':
+  '@tma.js/init-data@4.0.0(typescript@6.0.3)':
     dependencies:
-      '@tma.js/sdk': 3.3.0(typescript@6.0.3)
+      error-kid: 3.1.0
+      valibot: 1.5.0(typescript@6.0.3)
+    transitivePeerDependencies:
+      - typescript
+
+  '@tma.js/sdk-svelte@4.0.0(@tma.js/sdk@4.0.0(typescript@6.0.3))(svelte@5.61.1(@typescript-eslint/types@8.76.0))':
+    dependencies:
+      '@tma.js/sdk': 4.0.0(typescript@6.0.3)
       svelte: 5.61.1(@typescript-eslint/types@8.76.0)
-    transitivePeerDependencies:
-      - typescript
 
-  '@tma.js/sdk@3.3.0(typescript@6.0.3)':
+  '@tma.js/sdk@4.0.0(typescript@6.0.3)':
     dependencies:
-      '@tma.js/bridge': 2.3.3(typescript@6.0.3)
-      '@tma.js/signals': 1.0.1
-      '@tma.js/toolkit': 1.0.4
-      '@tma.js/transformers': 1.2.0(typescript@6.0.3)
-      '@tma.js/types': 1.0.2
-      better-promises: 1.0.0
-      error-kid: 2.1.1
-      fp-ts: 2.16.11
+      '@tma.js/bridge': 4.0.0(typescript@6.0.3)
+      '@tma.js/init-data': 4.0.0(typescript@6.0.3)
+      error-kid: 3.1.0
       valibot: 1.5.0(typescript@6.0.3)
     transitivePeerDependencies:
       - typescript
-
-  '@tma.js/signals@1.0.1': {}
-
-  '@tma.js/toolkit@1.0.4':
-    dependencies:
-      better-promises: 1.0.0
-      fp-ts: 2.16.11
-
-  '@tma.js/transformers@1.2.0(typescript@6.0.3)':
-    dependencies:
-      '@tma.js/toolkit': 1.0.4
-      '@tma.js/types': 1.0.2
-      fp-ts: 2.16.11
-      valibot: 1.5.0(typescript@6.0.3)
-    transitivePeerDependencies:
-      - typescript
-
-  '@tma.js/types@1.0.2': {}
 
   '@types/aria-query@5.0.4': {}
 
@@ -2518,10 +2474,6 @@ snapshots:
       is-alphanumerical: 2.0.1
       is-decimal: 2.0.1
 
-  better-promises@1.0.0:
-    dependencies:
-      error-kid: 1.1.0
-
   bits-ui@2.24.1(@internationalized/date@3.12.4)(@sveltejs/kit@3.5.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.61.1(@typescript-eslint/types@8.76.0))(vite@8.4.4(jiti@2.7.0)(yaml@2.9.1)))(svelte@5.61.1(@typescript-eslint/types@8.76.0))(typescript@6.0.3)(vite@8.4.4(jiti@2.7.0)(yaml@2.9.1)))(svelte@5.61.1(@typescript-eslint/types@8.76.0)):
     dependencies:
       '@floating-ui/core': 1.8.0
@@ -2605,9 +2557,7 @@ snapshots:
 
   entities@9.0.0: {}
 
-  error-kid@1.1.0: {}
-
-  error-kid@2.1.1: {}
+  error-kid@3.1.0: {}
 
   eruda@3.4.3: {}
 
@@ -2756,8 +2706,6 @@ snapshots:
       hookified: 1.15.1
 
   flatted@3.4.4: {}
-
-  fp-ts@2.16.11: {}
 
   fsevents@2.3.3:
     optional: true
@@ -2943,8 +2891,6 @@ snapshots:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.1.4
-
-  mitt@3.0.1: {}
 
   mri@1.2.0: {}
 

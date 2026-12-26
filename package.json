@@ -30,7 +30,7 @@
         "@testing-library/jest-dom": "^8.0.0",
         "@testing-library/svelte": "^5.3.1",
         "@testing-library/user-event": "^14.6.1",
-        "@tma.js/sdk-svelte": "^1.0.19",
+        "@tma.js/sdk-svelte": "^4.0.0",
         "@vitest/browser": "^5.0.0",
         "@wuchale/svelte": "^0.21.0",
         "bits-ui": "^2.17.3",
