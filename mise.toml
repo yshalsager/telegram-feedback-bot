@@ -2,7 +2,7 @@
 "aqua:astral-sh/uv" = 'latest'
 "aqua:pnpm/pnpm" = 'latest'
 lefthook = 'latest'
-node = "24"
+node = "26"
 python = '3.15.3'
 
 [tasks.default]
